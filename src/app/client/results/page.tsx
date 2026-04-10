@@ -2,10 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Card } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/utils/formatters";
-import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer,
-} from "recharts";
+import { ResultsChart } from "@/components/client/ResultsChart";
 
 export default async function ClientResultsPage() {
   const supabase = await createClient();
@@ -79,15 +76,7 @@ export default async function ClientResultsPage() {
       {/* Chart */}
       <Card className="p-4">
         <p className="text-sm font-semibold text-movify-dark mb-3">Evolução de cliques</p>
-        <ResponsiveContainer width="100%" height={160}>
-          <LineChart data={chartData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E5DED8" />
-            <XAxis dataKey="date" tick={{ fontSize: 10 }} />
-            <YAxis tick={{ fontSize: 10 }} />
-            <Tooltip />
-            <Line type="monotone" dataKey="clicks" name="Cliques" stroke="#1C1917" strokeWidth={2} dot={false} />
-          </LineChart>
-        </ResponsiveContainer>
+        <ResultsChart data={chartData} />
       </Card>
     </div>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency, getClientStatusLabel } from "@/lib/utils/formatters";
 import type { ClientStatus } from "@/types/database";
+import { ClientsHeader } from "./ClientsHeader";
 
 export default async function ClientsPage() {
   const supabase = await createClient();
@@ -19,23 +20,7 @@ export default async function ClientsPage() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-semibold text-movify-dark">Clientes</h1>
-          <p className="text-sm text-movify-muted mt-0.5">
-            {clients?.length ?? 0} clientes cadastrados
-          </p>
-        </div>
-        <Link
-          href="/admin/clients/new"
-          className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-movify-dark text-movify-white text-sm font-medium hover:bg-movify-charcoal transition-colors"
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-          </svg>
-          Novo cliente
-        </Link>
-      </div>
+      <ClientsHeader clientCount={clients?.length ?? 0} />
 
       {!clients?.length ? (
         <div className="text-center py-20">
